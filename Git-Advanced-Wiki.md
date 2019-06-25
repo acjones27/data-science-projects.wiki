@@ -335,9 +335,16 @@ Only to be used if you own the repo. Potentially damaging
 
 ## Hard reset
 ```
+git fetch origin
 git reset --hard
 ```
 This will throw away all your changes and you won't be able to recover them (like putting them in the bin and emptying it). Be sure you really want to do it and maybe make a backup branch first if you're not 100% sure
+
+Side note: You might be wondering what's the difference between `git fetch` and `git pull`. Put simply, `git pull` does a `git fetch` followed by a `git merge`. Before you reset, you should update with the remote repository to make sure you're reseting to an up-to-date version of the remote repo. If you do a `git pull` before a `git reset` you'll have to deal with the merge unnecessarily.
+
+This is the simplest diagram I could find to explain the difference from this Stack Overflow [discussion](https://stackoverflow.com/questions/292357/what-is-the-difference-between-git-pull-and-git-fetch). It's missing some parts but it suits the purpose:
+
+![Git pull vs Git fetch](https://i.stack.imgur.com/nWYnQ.png)
 
 ## Force delete branch
 ```
@@ -359,10 +366,12 @@ git branch anna_backup_master_20190621
 
 Either: Rollback 1 commit at a time
 ```
+git fetch origin
 git reset HEAD^ --hard
 ```
 OR, Rollback to previous commit ID (this can be copied from the commits section of the repo in github.com or by reviewing git log)
 ```
+git fetch origin
 git reset --hard 07a898123982acb4876dd7b4648270a62a524800
 ```
 
