@@ -395,15 +395,15 @@ FYI: I'm taking these examples from [here](https://git-scm.com/book/en/v1/Git-To
 
 Imagine you're in the middle of working and you have one staged change that hasn't been committed and one change that hasn't been added 
 
-![Git status](https://github.com/socialpoint/sp-analytics-game-analytics/blob/master/trainings/git_training/ext/images/git_stash_status.png)
+[[https://github.com/socialpoint/sp-analytics-game-analytics/blob/master/trainings/git_training/ext/images/git_stash_status.png]]
 
 Now you want to switch branches without committing so instead you can run `git stash`
 
-![Git stash](https://github.com/socialpoint/sp-analytics-game-analytics/blob/master/trainings/git_training/ext/images/git_stash_stash.png)
+[[https://github.com/socialpoint/sp-analytics-game-analytics/blob/master/trainings/git_training/ext/images/git_stash_stash.png]]
 
 If you check git status again you'll see nothing to commit. To see your stashes run `git stash list`
 
-![Git stash list](https://github.com/socialpoint/sp-analytics-game-analytics/blob/master/trainings/git_training/ext/images/git_stash_list.png)
+[[https://github.com/socialpoint/sp-analytics-game-analytics/blob/master/trainings/git_training/ext/images/git_stash_list.png]]
 
 Here we see that 3 stashes were done. You can reapply any of them either by name e.g. `git stash apply stash@{2}` or, if you just want the latest stash, then using
 
@@ -411,7 +411,7 @@ Here we see that 3 stashes were done. You can reapply any of them either by name
 
 Using this command, we just apply the changes back to the branch we're working on, but not in the state that they were in (staged/unstaged). For that, you can run `git stash apply --index`
 
-![Git stash apply](https://github.com/socialpoint/sp-analytics-game-analytics/blob/master/trainings/git_training/ext/images/git_stash_apply.png)
+[[https://github.com/socialpoint/sp-analytics-game-analytics/blob/master/trainings/git_training/ext/images/git_stash_apply.png]]
 
 Even after we apply a stash, the stash still exists. One option is to simply drop the stash if we know we're don with it using `git stash drop`. 
 
