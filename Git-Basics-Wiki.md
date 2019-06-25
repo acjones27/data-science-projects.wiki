@@ -1,4 +1,4 @@
-This was created by me as part of the Github training I did at Social point. It was created as a basic introduction/guide for members of the team who weren't familiar enough with git to jump directly into the more advanced training.
+This was created by me as part of the Git training I did at Social point. It was created as a basic introduction/guide for members of the team who weren't familiar enough with Git to jump directly into the more advanced training.
 
 Table of Contents
 - [Getting Started](https://github.com/socialpoint/sp-analytics-game-analytics/wiki/Git-Basics#getting-started)
