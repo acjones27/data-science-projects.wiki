@@ -1,5 +1,3 @@
-This wiki was created by me as part of a Git training I gave in Social Point to our Data Science team in 2019.
-
 Table of Contents
 - [Best Practices](https://github.com/socialpoint/sp-analytics-game-analytics/wiki/Git-%22Advanced%22#best-practices)
   - [Commits](https://github.com/socialpoint/sp-analytics-game-analytics/wiki/Git-%22Advanced%22#commits)
@@ -24,7 +22,8 @@ Table of Contents
   - [Force delete branch](https://github.com/socialpoint/sp-analytics-game-analytics/wiki/Git-%22Advanced%22#force-delete-branch)
   - [Rollback](https://github.com/socialpoint/sp-analytics-game-analytics/wiki/Git-%22Advanced%22#rollback)
     - [Dangerous Exercise: Mistake? What mistake?](https://github.com/socialpoint/sp-analytics-game-analytics/wiki/Git-%22Advanced%22#dangerous-exercise-mistake-what-mistake)
-- [Optional Extras](https://github.com/socialpoint/sp-analytics-game-analytics/wiki/Git-%22Advanced%22#optional-extras)
+- [Cool Stuff](https://github.com/socialpoint/sp-analytics-game-analytics/wiki/Git-%22Advanced%22#cool-stuff)
+  - [Git Stash](https://github.com/socialpoint/sp-analytics-game-analytics/wiki/Git-%22Advanced%22#git-stash)
   - [Branch Highlighting](https://github.com/socialpoint/sp-analytics-game-analytics/wiki/Git-%22Advanced%22#branch-highlighting)
   - [Command line autocomplete](https://github.com/socialpoint/sp-analytics-game-analytics/wiki/Git-%22Advanced%22#command-line-autocomplete)
 
@@ -380,7 +379,57 @@ Force push this change to origin/master (be careful here and don't do this if yo
 git push --force
 ```
 	
-# Optional Extras
+# Cool Stuff
+
+## Git Stash
+
+### Exercise - Stash! Huh! What is it good for? 
+
+There's actually no exercise here, I just thought of a catchy name and wanted to put it. 
+
+So, for some reason I've been afraid to use git stash. But now that I know what it is, I can tell you that it belongs in the "Cool Stuff" section.
+
+Git stash is useful when you're working on a branch, you've half-started something (or half-finished depending on your outlook), and you need to switch branches. Maybe someone interrupted you and wants an urgent fix for something else (I'm looking at you, Ricard), but you don't want to half commit your changes because they're not ready. Git stash to the rescue!
+
+FYI: I'm taking these examples from [here](https://git-scm.com/book/en/v1/Git-Tools-Stashing) in case you want to see in more detail. 
+
+Imagine you're in the middle of working and you have one staged change that hasn't been committed and one change that hasn't been added 
+
+![Git status](https://github.com/socialpoint/sp-analytics-game-analytics/blob/master/trainings/git_training/ext/images/git_stash_status.png)
+
+Now you want to switch branches without committing so instead you can run `git stash`
+
+![Git stash](https://github.com/socialpoint/sp-analytics-game-analytics/blob/master/trainings/git_training/ext/images/git_stash_stash.png)
+
+If you check git status again you'll see nothing to commit. To see your stashes run `git stash list`
+
+![Git stash list](https://github.com/socialpoint/sp-analytics-game-analytics/blob/master/trainings/git_training/ext/images/git_stash_list.png)
+
+Here we see that 3 stashes were done. You can reapply any of them either by name e.g. `git stash apply stash@{2}` or, if you just want the latest stash, then using
+
+```git stash apply``` 
+
+Using this command, we just apply the changes back to the branch we're working on, but not in the state that they were in (staged/unstaged). For that, you can run `git stash apply --index`
+
+![Git stash apply](https://github.com/socialpoint/sp-analytics-game-analytics/blob/master/trainings/git_training/ext/images/git_stash_apply.png)
+
+Even after we apply a stash, the stash still exists. One option is to simply drop the stash if we know we're don with it using `git stash drop`. 
+
+The other option is to apply and drop the stash in one go using `git stash pop`.
+
+If for some odd reason, you want to apply stashed changes, do more work and then unapply the stashed changes (I really can't imagine that scenario but it's cool that it can be done), then you can apply the stash in reverse! This assumes you didn't delete or pop it of course. 
+
+```
+git stash show -p stash@{0} | git apply -R
+```
+
+If it's been a while since you stashed the changes, you might have a problem reapplying it to the same branch. You might get merge conflicts and struggle to resolve them, or you just might want to remember exactly what the changes were and choose whether to reapply them. For that, you can make a branch with the stashed changes and work as you normally would.
+
+``` 
+git stash branch testchanges
+```
+
+This creates the branch called testchanges, checks out the commit you were on when you first stashed your work, applies the stashed changes, and then drops the stash if there were no issues. How cool is that?! 
 
 ## Branch Highlighting
 
