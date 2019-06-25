@@ -1,4 +1,4 @@
-This wiki was created by me as part of a Github training I gave in Social Point to our Data Science team in 2019.
+This wiki was created by me as part of a Git training I gave in Social Point to our Data Science team in 2019.
 
 Table of Contents
 - [Best Practices](https://github.com/socialpoint/sp-analytics-game-analytics/wiki/Git-%22Advanced%22#best-practices)
