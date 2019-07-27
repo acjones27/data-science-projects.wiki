@@ -30,6 +30,24 @@ git add my_file_name
 git commit -m "Merging my file name"
 ```
 
+### Changing commits/adds
+
+To rollback the previous commit
+```
+git reset --soft HEAD~ 
+```
+To rollback multiple commits, just run this many times. Obviously this assumes that you haven't merged yet.
+
+To unstage added files
+```
+git reset HEAD file-name-to-unstage
+``` 
+
+To change the latest commit message
+```
+git commit --amend
+```
+
 ### Pushing i.e. merging your changes
 ```
 git push
